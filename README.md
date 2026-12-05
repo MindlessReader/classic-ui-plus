@@ -38,6 +38,17 @@ Brings back the pre-v14 Measurement Controls menu (circle, cone, rectangle, ray)
 - Hold Alt while drawing, or right-click a template's icon, to hide it from other players.
 - The cone angle is a setting: 90 degrees for pf2e by default, 53.13 otherwise.
 
+### Classic Light and Sound Icons
+
+![v14's lights and sounds next to the same lights and sounds with the classic icons](assets/previews/light-sound-icons.png)
+
+Brings back the v13 icon for ambient lights and sounds: a square with a bulb or speaker at the light or sound's origin, instead of v14's small dot. It is easy to see and to click.
+
+- The icon is crossed out while the light or sound is off, and red while it's hidden (turned off by right-click). A hover shows an orange border (red if hidden).
+- Click the icon to select, drag it to move (every selected light or sound moves with it), double-click to configure, right-click to turn it on or off.
+- v14's resize and rotate handles and its outline while hovered or selected are kept.
+- A hidden light or sound always shows a dashed outline of where it would shine or be heard. v14 only shows it while hovered or selected.
+
 ### Classic Macro Bar
 
 ![The v14 macro hotbar above the v12-style macro bar](assets/previews/macro-bar.png)
@@ -74,7 +85,7 @@ PF2e Workbench's custom pause image, text and no-spin options still work with it
 
 Each feature except Choose Sidebar Tab Buttons has an on/off setting in **Configure Settings > Classic UI Plus** (GM, for the whole world). Changing one asks you to reload.
 
-The Scene Navigation, Measurement Controls, Macro Bar and Pause Banner settings show the same before/after screenshot as this page, so you can see what each one changes. Click a screenshot to see it full size.
+The Scene Navigation, Measurement Controls, Light and Sound Icons, Macro Bar and Pause Banner settings show the same before/after screenshot as this page, so you can see what each one changes. Click a screenshot to see it full size.
 
 ## Moving from the standalone modules
 
