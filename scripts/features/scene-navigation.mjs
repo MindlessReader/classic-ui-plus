@@ -18,6 +18,7 @@
 import {MODULE_ID} from "../constants.mjs";
 
 export const KEY = "sceneNavigation";
+export const PREVIEW = "scene-navigation";
 export const STANDALONE = "classic-scene-navigation";
 
 /** v12 SceneNavigation#render: only these Scene changes re-render the bar. */

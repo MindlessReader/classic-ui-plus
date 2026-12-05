@@ -4,7 +4,11 @@ More pre-v14 interface for Foundry VTT v14. It's meant to be used alongside [Cla
 
 ## Features
 
+Each screenshot shows v14 with Classic UI on the left (or top) and the same screen with that one feature of Classic UI Plus turned on.
+
 ### Classic Scene Navigation
+
+![The v14 scene list next to the v12-style scene navigation bar](assets/previews/scene-navigation.png)
 
 Brings back the v12 scene navigation bar: a horizontal row of scene tabs across the top of the screen, in navigation order, with the caret button that slides the whole bar up and down.
 
@@ -20,6 +24,8 @@ Monk's Scene Navigation also replaces the navigation bar, so don't run both.
 
 ### Classic Measurement Controls
 
+![v14's scene controls next to the Measurement Controls menu, with a circle template drawn](assets/previews/measurement-controls.png)
+
 Brings back the pre-v14 Measurement Controls menu (circle, cone, rectangle, ray). The templates it draws are Regions in core template mode, so they highlight the grid spaces they cover like the old Measured Templates did.
 
 - Drag sizing and snapping, rotation with Ctrl/Shift + mouse wheel, and the template control icon work as in v13 (including pf2e's v13 rules on square grids).
@@ -27,6 +33,8 @@ Brings back the pre-v14 Measurement Controls menu (circle, cone, rectangle, ray)
 - The cone angle is a setting: 90 degrees for pf2e by default, 53.13 otherwise.
 
 ### Classic Macro Bar
+
+![The v14 macro hotbar above the v12-style macro bar](assets/previews/macro-bar.png)
 
 Gives the macro hotbar the v12 look: square slots in one joined row with the number key in the top right corner, the lock and page controls in dark boxes on the right, and on the left the caret that slides the bar away and the button that opens the Macro Directory. The bar no longer fades with the rest of the v14 UI.
 
@@ -36,17 +44,31 @@ As in v12, the bar sits at the bottom left, just right of the players list and l
 
 ### Start With the Sidebar Expanded
 
+![The collapsed v14 sidebar next to the sidebar expanded at load](docs/screenshots/sidebar-expanded.png)
+
 The right sidebar starts expanded, showing the Chat tab, as it did before v13, instead of showing only its tab buttons. You can still collapse it.
 
 ### Choose Sidebar Tab Buttons
 
-Each user can choose which tab buttons the right sidebar shows, in **Configure Settings > Classic UI Plus > Sidebar Tab Buttons**. The expand/collapse caret can be hidden too. A hidden tab still works (its button just isn't shown), and if the active tab is hidden the sidebar switches to the first one that's shown. The Settings tab can't be hidden, because there would be no way back to this menu.
+![All v14 sidebar tab buttons next to the Sidebar Tab Buttons window, with three buttons hidden](docs/screenshots/sidebar-tab-buttons.png)
+
+Each user can choose which tab buttons the right sidebar shows, in **Configure Settings > Classic UI Plus > Sidebar Tab Buttons**. This menu is always there: nothing is hidden until a user chooses to, so it has no on/off setting. The expand/collapse caret can be hidden too. A hidden tab still works (its button just isn't shown), and if the active tab is hidden the sidebar switches to the first one that's shown. The Settings tab can't be hidden, because there would be no way back to this menu.
 
 If you use Classic UI's Tabs On Top, the remaining buttons stretch to fill the row. You may want to lower its Sidebar Icons Per Row setting to match.
 
+### Classic Pause Banner
+
+![The v14 Game Paused banner next to the v12-style banner](assets/previews/pause-banner.png)
+
+Brings back the v12 "Game Paused" banner: a 100px strip near the bottom of the screen with a small dark patch behind the words, the clockwork icon half-transparent and spinning behind the text, and "Game Paused" in the normal UI font. v14 instead puts a 180px band across the middle of the scene, with its pause icon above uppercase serif text, and pulses it.
+
+PF2e Workbench's custom pause image, text and no-spin options still work with it.
+
 ## Turning features off
 
-Each feature has an on/off setting in **Configure Settings > Classic UI Plus** (GM, for the whole world). Changing one asks you to reload.
+Each feature except Choose Sidebar Tab Buttons has an on/off setting in **Configure Settings > Classic UI Plus** (GM, for the whole world). Changing one asks you to reload.
+
+The Scene Navigation, Measurement Controls, Macro Bar and Pause Banner settings show the same before/after screenshot as this page, so you can see what each one changes. Click a screenshot to see it full size.
 
 ## Moving from the standalone modules
 

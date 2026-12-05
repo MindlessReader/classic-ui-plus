@@ -1,7 +1,7 @@
 {
     "id": "classic-ui-plus",
     "title": "Classic UI Plus",
-    "description": "<p>More pre-v14 interface for Foundry VTT v14, to use alongside Classic UI: the v12 scene navigation bar and macro bar, the pre-v14 Measurement Controls, a sidebar that starts expanded, and a choice of sidebar tab buttons. Each feature can be turned off in the module settings.</p>",
+    "description": "<p>More pre-v14 interface for Foundry VTT v14, to use alongside Classic UI: the v12 scene navigation bar, macro bar and pause banner, the pre-v14 Measurement Controls, a sidebar that starts expanded, and a choice of sidebar tab buttons. Each feature can be turned off in the module settings.</p>",
     "version": "0.1.0",
     "authors": [
         {
@@ -16,8 +16,7 @@
         "scripts/main.mjs"
     ],
     "styles": [
-        "styles/scene-navigation.css",
-        "styles/macro-bar.css"
+        "styles/classic-ui-plus.css"
     ],
     "languages": [
         {

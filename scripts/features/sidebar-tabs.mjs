@@ -8,6 +8,9 @@
  * The buttons are hidden with an inline `display: none` rather than the `hidden` attribute, which core sets itself
  * on every render for tabs that can't render (Sidebar#renderTabs). Inline, so it needs no stylesheet.
  *
+ * Always on, with no world setting to turn it off: it hides nothing until a user chooses buttons to hide, and the menu
+ * is each user's own.
+ *
  * The Settings tab can't be hidden: the Esc menu has no other way to open the settings, so hiding it couldn't be
  * undone from the UI.
  */
@@ -15,6 +18,7 @@
 import {MODULE_ID} from "../constants.mjs";
 
 export const KEY = "sidebarTabs";
+export const ALWAYS_ON = true;
 
 /** The client setting: an array of hidden tab ids ("collapse" is the expand/collapse caret). */
 const SETTING = "hiddenSidebarTabs";

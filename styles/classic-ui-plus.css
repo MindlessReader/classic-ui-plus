@@ -1,0 +1,7 @@
+/* Classic UI Plus: the one stylesheet in module.json. Foundry's server only reads module.json when a world launches,
+   so a feature's stylesheet is imported here instead of being listed there: adding one then needs no relaunch.
+   Every rule is scoped to elements or classes this module adds, most of them only while their feature is on. */
+@import "scene-navigation.css";
+@import "macro-bar.css";
+@import "pause.css";
+@import "settings-preview.css";

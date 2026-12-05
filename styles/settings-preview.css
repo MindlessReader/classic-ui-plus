@@ -1,0 +1,15 @@
+/* ----------------------------------------- */
+/*  Classic UI Plus: setting previews         */
+/*  The before/after screenshot under a feature's setting in Configure Settings, on its own row like the hint.
+/* ----------------------------------------- */
+
+#settings-config .form-group > img.classic-ui-plus-preview {
+  flex: 0 0 100%;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25rem 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  cursor: zoom-in;
+}

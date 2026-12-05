@@ -17,10 +17,14 @@
                 "Name": "Start With the Sidebar Expanded",
                 "Hint": "Expand the right sidebar when the game loads, as before v13, instead of showing only its tab buttons."
             },
-            "sidebarTabs": {
-                "Name": "Choose Sidebar Tab Buttons",
-                "Hint": "Let each user choose which tab buttons the right sidebar shows, in their Sidebar Tab Buttons menu in these settings."
+            "classicPause": {
+                "Name": "Classic Pause Banner",
+                "Hint": "Show the v12 \"Game Paused\" banner: a small strip near the bottom of the screen with a half-transparent spinning clockwork, instead of v14's band across the middle."
             }
+        },
+        "Preview": {
+            "Alt": "{feature}: v14 with Classic UI next to the same screen with this feature on",
+            "Enlarge": "Click to see it full size"
         },
         "StandaloneActive": "{feature} in Classic UI Plus is off because the {module} module is active. Disable {module} to use Classic UI Plus's version.",
         "SceneNav": {

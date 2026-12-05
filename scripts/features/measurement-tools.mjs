@@ -19,6 +19,7 @@
 import {MODULE_ID} from "../constants.mjs";
 
 export const KEY = "measurementTools";
+export const PREVIEW = "measurement-controls";
 export const STANDALONE = "classic-measurement-tools";
 
 const GROUP = "measure";

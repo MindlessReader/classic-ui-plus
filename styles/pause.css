@@ -1,0 +1,60 @@
+/* ----------------------------------------- */
+/*  Classic UI Plus: Classic Pause            */
+/*  The v12 #pause rules (v12.323 public/css/style.css). v12's colors and fonts are written out, because several
+/*  of the variables they used have different values in v14. Scoped to .classic-pause, so the v14 banner is
+/*  untouched when the feature is off. xdy-pf2e-workbench's position variables are honored (their defaults are
+/*  v12's values).
+/* ----------------------------------------- */
+
+#pause.classic-pause {
+  width: 100%;
+  height: 100px;
+  margin: 1rem 0; /* v12's general figure rule; the bottom margin lifts the banner 16px */
+  padding: 0;
+  position: fixed;
+  top: auto;
+  bottom: var(--xdy-pf2e-workbench-pause-bottom, 10%);
+  left: 0;
+  gap: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-index-canvas) + 1);
+  background: url("../../../ui/pausebg.png") no-repeat 50% 50%;
+  display: none;
+  animation: none;
+}
+
+#pause.classic-pause.paused {
+  display: block;
+  animation: none; /* v14 pulses the banner */
+}
+
+#pause.classic-pause img {
+  display: block;
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 64px);
+  height: 128px;
+  width: 128px;
+  opacity: 0.5;
+  border: none;
+  box-shadow: none;
+  --fa-animation-duration: 5s;
+}
+
+#pause.classic-pause figcaption {
+  margin: 0;
+  padding: 0 1rem; /* v12's general figure figcaption rule */
+  position: relative;
+  top: var(--xdy-pf2e-workbench-pause-figcaption-top, 0);
+  z-index: calc(var(--z-index-window) - 1);
+  font-family: "Signika", sans-serif;
+  font-size: 28px;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 100px;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+  color: #eee;
+  text-shadow: 1px 1px 30px #000;
+}

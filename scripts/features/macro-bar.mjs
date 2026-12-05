@@ -19,6 +19,7 @@
 import {MODULE_ID} from "../constants.mjs";
 
 export const KEY = "macroBar";
+export const PREVIEW = "macro-bar";
 
 /** jQuery's default "swing" easing, used by v12's slideUp/slideDown. */
 const SWING = "cubic-bezier(0.37, 0, 0.63, 1)";
