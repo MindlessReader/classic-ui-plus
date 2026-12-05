@@ -28,6 +28,9 @@ const UPDATE_KEYS = ["name", "ownership", "active", "navigation", "navName", "na
 /** Space left between the bar and the sidebar, in unscaled pixels. */
 const SIDEBAR_GAP = 16;
 
+/** Space left between the bar and what other modules prepend to #ui-top, in unscaled pixels. */
+const TOP_GAP = 8;
+
 /** jQuery's default "swing" easing, used by v12's slideUp/slideDown. */
 const SWING = "cubic-bezier(0.37, 0, 0.63, 1)";
 
@@ -60,7 +63,7 @@ class ClassicSceneNavigation extends foundry.applications.ui.SceneNavigation {
   /** The running slide animation, if any. */
   #sliding = null;
 
-  /** Keeps the bar's width fitted between the scene controls and the sidebar. */
+  /** Keeps the bar fitted between the scene controls and the sidebar, and below what other modules prepend to #ui-top. */
   #resizeObserver = null;
 
   /* -------------------------------------------- */
@@ -196,12 +199,15 @@ class ClassicSceneNavigation extends foundry.applications.ui.SceneNavigation {
     nav.dataset.tooltipDirection = "CENTER";
 
     // Stretch the bar to the sidebar's left edge, like v12's #ui-top. #ui-right resizes whenever the sidebar is
-    // rendered, expanded or collapsed; the body's style changes when the UI scale changes.
-    const fit = () => this.#fitWidth();
+    // rendered, expanded or collapsed; the body's style changes when the UI scale changes; #ui-top's contents change
+    // when another module adds, re-renders or removes something there.
+    const fit = () => this.#fit();
     this.#resizeObserver = new ResizeObserver(fit);
     const right = document.getElementById("ui-right");
     if ( right ) this.#resizeObserver.observe(right);
     new MutationObserver(fit).observe(document.body, {attributes: true, attributeFilter: ["style"]});
+    const top = document.getElementById("ui-top");
+    if ( top ) new MutationObserver(fit).observe(top, {childList: true, subtree: true, attributes: true});
     window.addEventListener("resize", fit);
   }
 
@@ -212,7 +218,7 @@ class ClassicSceneNavigation extends foundry.applications.ui.SceneNavigation {
    * @override
    */
   async _onRender(_context, _options) {
-    this.#fitWidth();
+    this.#fit();
 
     // v12 Application#_canDragStart and #_canDragDrop: GM only
     if ( !game.user.isGM ) return;
@@ -227,8 +233,13 @@ class ClassicSceneNavigation extends foundry.applications.ui.SceneNavigation {
 
   /* -------------------------------------------- */
 
-  /** Set the bar's width so it spans from the scene controls to the sidebar. */
-  #fitWidth() {
+  /**
+   * Set the bar's width so it spans from the scene controls to the sidebar, and move it down below anything other
+   * modules prepended to #ui-top. In v12 the bar was in #ui-top, so what they prepended there (Party Resources'
+   * status bar, for one) sat above it; here the bar is in the left column and would cover it instead. The scene
+   * controls move down with it so the two still line up (see the stylesheet).
+   */
+  #fit() {
     const nav = this.element;
     if ( !nav?.isConnected ) return;
     const scale = Number(getComputedStyle(document.body).getPropertyValue("--ui-scale")) || 1;
@@ -237,6 +248,38 @@ class ClassicSceneNavigation extends foundry.applications.ui.SceneNavigation {
       : window.innerWidth;
     const width = ((edge - nav.getBoundingClientRect().left) / scale) - SIDEBAR_GAP;
     nav.style.width = `${Math.max(Math.floor(width), 200)}px`;
+
+    // The scene controls are padded so their buttons' outlines aren't clipped; take that off so the buttons
+    // themselves line up with the tabs.
+    const left = document.getElementById("ui-left");
+    if ( !left ) return;
+    const offset = this.#prependedHeight(scale);
+    const controls = document.getElementById("scene-controls");
+    const padding = controls ? parseFloat(getComputedStyle(controls).paddingTop) || 0 : 0;
+    left.style.setProperty("--classic-scene-nav-offset", `${offset}px`);
+    left.style.setProperty("--classic-scene-nav-controls-offset", `${offset - padding}px`);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * How far down the elements prepended to #ui-top reach, plus TOP_GAP, measured from the top of the bar's column.
+   * Core's only element there is #loading, so whatever comes before it was prepended.
+   * @param {number} scale    The UI scale
+   * @returns {number}        Unscaled pixels
+   */
+  #prependedHeight(scale) {
+    const column = this.element.parentElement;
+    const loading = document.getElementById("loading");
+    if ( !column || (loading?.parentElement?.id !== "ui-top") ) return 0;
+    let bottom = -Infinity;
+    for ( let el = loading.previousElementSibling; el; el = el.previousElementSibling ) {
+      const rect = el.getBoundingClientRect();
+      if ( rect.height ) bottom = Math.max(bottom, rect.bottom + parseFloat(getComputedStyle(el).marginBottom) * scale);
+    }
+    if ( bottom === -Infinity ) return 0;
+    const offset = ((bottom - column.getBoundingClientRect().top) / scale) + TOP_GAP;
+    return Math.max(Math.ceil(offset), 0);
   }
 
   /* -------------------------------------------- */

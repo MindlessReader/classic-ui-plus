@@ -9,6 +9,15 @@
   z-index: calc(var(--z-index-app) + 1);
 }
 
+/* Below what other modules prepend to #ui-top, with the scene controls kept level with the bar */
+#ui-left #navigation {
+  margin-top: var(--classic-scene-nav-offset, 0px);
+}
+
+#ui-left:has(#navigation) #scene-controls { /* only with the classic bar: core's scene list is #scene-navigation */
+  margin-top: var(--classic-scene-nav-controls-offset, 0px);
+}
+
 #navigation {
   --fa-width: auto; /* Font Awesome 7 gives icons a fixed width; Font Awesome 6 (v12) did not */
   flex: none;
