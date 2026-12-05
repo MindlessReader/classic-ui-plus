@@ -1,0 +1,220 @@
+/* ----------------------------------------- */
+/*  Classic UI Plus: Classic Macro Bar        */
+/*  The v12 #hotbar rules (v12.323 public/css/style.css). v12's colors and fonts are written out, because several
+/*  of the variables they used have different values in v14. Every rule is scoped to .classic-hotbar, so the v14
+/*  hotbar is untouched when the feature is off. Core's rules are in cascade layers, so these win over them.
+/* ----------------------------------------- */
+
+#hotbar.classic-hotbar {
+  --macro-size: 50px;
+  --classic-hotbar-height: 52px;
+  --fa-width: auto; /* Font Awesome 7 gives icons a fixed width; Font Awesome 6 (v12) did not */
+  flex: none;
+  flex-wrap: nowrap;
+  width: max-content;
+  height: var(--classic-hotbar-height);
+  align-self: flex-start; /* Placed beside the players list by the module (inline margins), as in v12 */
+  margin: 0 0 10px;
+  gap: 0;
+  pointer-events: none;
+  font-family: "Signika", "Palatino Linotype", sans-serif;
+  font-size: 14px;
+}
+
+/* v14 slides its bar 70px left on small screens; this one is placed beside the players list instead */
+#hotbar.classic-hotbar.min {
+  transform: none;
+}
+
+/* Control boxes */
+#hotbar.classic-hotbar .bar-controls {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 100%;
+  margin: 0 2px;
+  text-align: center;
+  color: #c9c7b8;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #000;
+  box-shadow: 0 0 3px #444 inset;
+  border-radius: 3px;
+  pointer-events: all;
+}
+
+#hotbar.classic-hotbar .bar-controls button {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  /* Font Awesome is loaded in the "variables" layer, below core's `button {font-family}` rule, so the icon font has
+     to be set again here (core does the same with its `button.icon` rule). */
+  font-family: var(--font-awesome);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+  transition: none;
+}
+
+#hotbar.classic-hotbar .bar-controls button:hover {
+  background: none;
+  color: inherit;
+  text-shadow: 0 0 8px #ff0000;
+}
+
+#hotbar.classic-hotbar #hotbar-page-controls {
+  position: static;
+  justify-content: space-between;
+}
+
+#hotbar.classic-hotbar #hotbar-page-controls .page-control {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#hotbar.classic-hotbar #hotbar-page-controls .page-number {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
+#hotbar.classic-hotbar #hotbar-lock {
+  justify-content: center;
+}
+
+/* v14's Mute, Main Menu and Clear Hotbar, stacked like the page controls */
+#hotbar.classic-hotbar #hotbar-extra-controls {
+  justify-content: space-evenly;
+}
+
+#hotbar.classic-hotbar #hotbar-extra-controls button {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Macro slots */
+#hotbar.classic-hotbar #action-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  width: auto;
+  height: 100%;
+  gap: 0;
+  justify-content: flex-start;
+  pointer-events: all;
+}
+
+#hotbar.classic-hotbar #action-bar.collapsed {
+  display: none;
+  pointer-events: none;
+}
+
+#hotbar.classic-hotbar #macro-list {
+  display: grid;
+  grid-template-columns: repeat(10, var(--macro-size));
+  flex: none;
+  height: 100%;
+  list-style: none;
+  margin: 0 2px;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 3px;
+}
+
+#hotbar.classic-hotbar.locked #macro-list {
+  border-color: #ff6400;
+}
+
+#hotbar.classic-hotbar #action-bar .slot {
+  position: relative;
+  flex: none;
+  width: var(--macro-size);
+  height: var(--macro-size);
+  margin: 0;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 5px #000 inset;
+  cursor: pointer;
+}
+
+#hotbar.classic-hotbar #action-bar .slot.open {
+  box-shadow: 0 0 5px #444 inset;
+}
+
+#hotbar.classic-hotbar #action-bar .slot:hover,
+#hotbar.classic-hotbar #action-bar .slot.drop-target {
+  border: 1px solid #000;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px #ff6400 inset;
+}
+
+#hotbar.classic-hotbar #action-bar .slot.full:hover {
+  border: 1px solid #ff0000;
+}
+
+#hotbar.classic-hotbar #action-bar .slot .key {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  left: auto;
+  z-index: 1;
+  width: auto;
+  padding: 1px 3px;
+  background: #111;
+  border-radius: 0;
+  color: #f0f0e0;
+  font-weight: bold;
+  line-height: normal;
+  text-align: left;
+  pointer-events: none;
+}
+
+#hotbar.classic-hotbar #action-bar .slot .slot-icon {
+  display: block;
+  width: calc(var(--macro-size) - 2px);
+  height: calc(var(--macro-size) - 2px);
+  object-fit: cover;
+  object-position: 50% 0;
+  border: none;
+  border-radius: 2px; /* v12's general img rule */
+  pointer-events: none;
+}
+
+/* v12 split the slots into two rows of five on narrow screens */
+@media (max-width: 1120px) {
+  #hotbar.classic-hotbar {
+    height: calc(var(--classic-hotbar-height) * 2);
+  }
+
+  #hotbar.classic-hotbar #macro-list {
+    grid-template-columns: repeat(5, var(--macro-size));
+  }
+
+  #hotbar.classic-hotbar .bar-controls {
+    justify-content: space-between;
+  }
+
+  /* v12's "flex: 0" sized its <a> links to their content; these are buttons with min-height 0, which it would
+     shrink to nothing, so size them to their content directly. */
+  #hotbar.classic-hotbar .bar-controls button {
+    flex: 0 0 auto;
+  }
+
+  #hotbar.classic-hotbar #hotbar-page-controls .page-number {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    line-height: unset;
+  }
+}

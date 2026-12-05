@@ -8,6 +8,18 @@
             "measurementTools": {
                 "Name": "Classic Measurement Controls",
                 "Hint": "Add the pre-v14 Measurement Controls (circle, cone, rectangle, ray) to the scene controls."
+            },
+            "macroBar": {
+                "Name": "Classic Macro Bar",
+                "Hint": "Give the macro hotbar the v12 look, with the caret that slides it away and the Macro Directory button."
+            },
+            "sidebarExpanded": {
+                "Name": "Start With the Sidebar Expanded",
+                "Hint": "Expand the right sidebar when the game loads, as before v13, instead of showing only its tab buttons."
+            },
+            "sidebarTabs": {
+                "Name": "Choose Sidebar Tab Buttons",
+                "Hint": "Let each user choose which tab buttons the right sidebar shows, in their Sidebar Tab Buttons menu in these settings."
             }
         },
         "StandaloneActive": "{feature} in Classic UI Plus is off because the {module} module is active. Disable {module} to use Classic UI Plus's version.",
@@ -39,6 +51,14 @@
                 "Name": "Cone Angle",
                 "Hint": "The angle in degrees of cones drawn with the Measurement Controls. The v13 core default was 53.13; Pathfinder 2e cones are 90 degrees."
             }
+        },
+        "SidebarTabs": {
+            "Menu": {
+                "Name": "Sidebar Tab Buttons",
+                "Label": "Choose Buttons",
+                "Hint": "Choose which buttons the right sidebar shows for you. Hidden tabs still work; only their buttons are hidden. The Settings tab is always shown."
+            },
+            "Collapse": "Expand/Collapse Sidebar"
         }
     }
 }

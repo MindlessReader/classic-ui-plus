@@ -1,0 +1,41 @@
+{{!-- v12 templates/hud/hotbar.html, with v14's slot markup and actions. The outer <aside> is a wrapper only: the application element (#hotbar) keeps its own attributes and receives these children. Slot icons and keys must not take pointer events, because v14's execute action reads the slot from the clicked element. --}}
+<aside>
+    <div id="hotbar-directory-controls" class="bar-controls flexcol">
+        <button type="button" id="bar-toggle" class="fas fa-caret-{{#if collapsed}}up{{else}}down{{/if}}"
+                data-action="toggleBar" data-tooltip="MACRO.CollapseHotbar"
+                aria-label="{{localize 'MACRO.CollapseHotbar'}}"></button>
+        <button type="button" id="macro-directory" class="fas fa-folder" data-action="macroDirectory"
+                data-tooltip="MACRO.Directory" aria-label="{{localize 'MACRO.Directory'}}"></button>
+    </div>
+    <nav id="action-bar" class="flexrow {{#if collapsed}}collapsed{{/if}}" aria-label="{{localize 'MACRO.NavLabel'}}">
+        <ol id="macro-list" data-page="{{page}}">
+            {{#each slots as |slot|}}
+            <li class="slot {{slot.cssClass}}" role="button" data-action="execute" data-slot="{{slot.slot}}"
+                style="{{slot.style}}" aria-label="{{slot.ariaLabel}}"
+                {{#if slot.tooltip}}data-tooltip-text="{{slot.tooltip}}"{{/if}}>
+                <span class="key">{{slot.key}}</span>
+                {{#if slot.img}}<img class="slot-icon" src="{{slot.img}}" alt="{{slot.ariaLabel}}">{{/if}}
+            </li>
+            {{/each}}
+        </ol>
+        <div id="hotbar-lock" class="bar-controls flexcol">
+            <button type="button" class="fas fa-lock-open" data-action="lock" data-tooltip
+                    aria-label="{{localize 'HOTBAR.ACTIONS.Lock'}}"></button>
+        </div>
+        <div id="hotbar-page-controls" class="bar-controls flexcol">
+            <button type="button" class="page-control fas fa-caret-up" data-action="page" data-direction="1"
+                    data-tooltip="MACRO.PageUp" aria-label="{{localize 'MACRO.PageUp'}}"></button>
+            <span class="page-number">{{page}}</span>
+            <button type="button" class="page-control fas fa-caret-down" data-action="page" data-direction="-1"
+                    data-tooltip="MACRO.PageDown" aria-label="{{localize 'MACRO.PageDown'}}"></button>
+        </div>
+        <div id="hotbar-extra-controls" class="bar-controls flexcol">
+            <button type="button" class="fas fa-volume" data-action="mute" data-tooltip
+                    aria-label="{{localize 'HOTBAR.ACTIONS.Mute'}}"></button>
+            <button type="button" class="fas fa-bars" data-action="menu" data-tooltip="HOTBAR.ACTIONS.Menu"
+                    aria-label="{{localize 'HOTBAR.ACTIONS.Menu'}}"></button>
+            <button type="button" class="fas fa-trash" data-action="clear" data-tooltip="HOTBAR.ACTIONS.Clear"
+                    aria-label="{{localize 'HOTBAR.ACTIONS.Clear'}}"></button>
+        </div>
+    </nav>
+</aside>

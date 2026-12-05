@@ -26,6 +26,28 @@ Brings back the pre-v14 Measurement Controls menu (circle, cone, rectangle, ray)
 - Hold Alt while drawing, or right-click a template's icon, to hide it from other players.
 - The cone angle is a setting: 90 degrees for pf2e by default, 53.13 otherwise.
 
+### Classic Macro Bar
+
+Gives the macro hotbar the v12 look: square slots in one joined row with the number key in the top right corner, the lock and page controls in dark boxes on the right, and on the left the caret that slides the bar away and the button that opens the Macro Directory. The bar no longer fades with the rest of the v14 UI.
+
+v14's Mute, Main Menu and Clear Hotbar buttons are kept, in a third box on the right. Clicking, right-clicking, dragging and the number keys work as in v14. On screens narrower than 1120px the slots split into two rows of five, as in v12.
+
+As in v12, the bar sits at the bottom left, just right of the players list and level with its bottom, instead of in the middle of the screen. This replaces the position Classic UI's Adjust Hotbar setting gives it.
+
+### Start With the Sidebar Expanded
+
+The right sidebar starts expanded, showing the Chat tab, as it did before v13, instead of showing only its tab buttons. You can still collapse it.
+
+### Choose Sidebar Tab Buttons
+
+Each user can choose which tab buttons the right sidebar shows, in **Configure Settings > Classic UI Plus > Sidebar Tab Buttons**. The expand/collapse caret can be hidden too. A hidden tab still works (its button just isn't shown), and if the active tab is hidden the sidebar switches to the first one that's shown. The Settings tab can't be hidden, because there would be no way back to this menu.
+
+If you use Classic UI's Tabs On Top, the remaining buttons stretch to fill the row. You may want to lower its Sidebar Icons Per Row setting to match.
+
+## Turning features off
+
+Each feature has an on/off setting in **Configure Settings > Classic UI Plus** (GM, for the whole world). Changing one asks you to reload.
+
 ## Moving from the standalone modules
 
 This module replaces Classic Scene Navigation and Classic Measurement Tools. Disable those two when you enable this one. If one of them is still active, its feature here stays off and the GM gets a warning.

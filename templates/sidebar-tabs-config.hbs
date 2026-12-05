@@ -1,0 +1,13 @@
+<section>
+    <p class="hint">{{localize "CLASSIC_UI_PLUS.SidebarTabs.Menu.Hint"}}</p>
+    <fieldset>
+        {{#each tabs}}
+        <div class="form-group">
+            <label for="classic-ui-plus-tab-{{id}}"><i class="{{icon}} fa-fw"></i> {{label}}</label>
+            <div class="form-fields">
+                <input type="checkbox" id="classic-ui-plus-tab-{{id}}" name="{{id}}" {{checked shown}}>
+            </div>
+        </div>
+        {{/each}}
+    </fieldset>
+</section>

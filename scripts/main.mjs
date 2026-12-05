@@ -17,8 +17,11 @@
 import {MODULE_ID} from "./constants.mjs";
 import * as sceneNavigation from "./features/scene-navigation.mjs";
 import * as measurementTools from "./features/measurement-tools.mjs";
+import * as macroBar from "./features/macro-bar.mjs";
+import * as sidebarExpanded from "./features/sidebar-expanded.mjs";
+import * as sidebarTabs from "./features/sidebar-tabs.mjs";
 
-const FEATURES = [sceneNavigation, measurementTools];
+const FEATURES = [sceneNavigation, measurementTools, macroBar, sidebarExpanded, sidebarTabs];
 
 /** Features that are on and running. */
 const running = [];
