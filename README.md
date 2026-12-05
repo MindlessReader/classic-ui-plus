@@ -2,6 +2,12 @@
 
 More pre-v14 interface for Foundry VTT v14. It's meant to be used alongside [Classic UI](https://gitlab.com/mxzf/classic-ui) and adds features that Classic UI doesn't cover. You can turn each feature off in the module settings.
 
+## Install
+
+```
+https://github.com/MindlessReader/classic-ui-plus/releases/latest/download/module.json
+```
+
 ## Features
 
 Each screenshot shows v14 with Classic UI on the left (or top) and the same screen with that one feature of Classic UI Plus turned on.
@@ -75,9 +81,3 @@ The Scene Navigation, Measurement Controls, Macro Bar and Pause Banner settings 
 This module replaces Classic Scene Navigation and Classic Measurement Tools. Disable those two when you enable this one. If one of them is still active, its feature here stays off and the GM gets a warning.
 
 Templates drawn with Classic Measurement Tools keep working, and its cone angle setting is copied over the first time a GM loads the world.
-
-## Install
-
-```
-https://github.com/MindlessReader/classic-ui-plus/releases/latest/download/module.json
-```
