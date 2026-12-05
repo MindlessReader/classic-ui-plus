@@ -1,0 +1,43 @@
+{{!-- v12 templates/hud/navigation.html. The outer <nav> is a wrapper only: the application element (#navigation) keeps its own attributes and receives these children. --}}
+<nav>
+    {{#if scenes.length}}
+    <a id="nav-toggle" class="nav-item" role="button" data-action="toggleNav" data-tooltip
+       aria-label="{{localize 'CLASSIC_SCENE_NAV.ToggleNav'}}">
+        <i class="fas fa-caret-{{#if collapsed}}down{{else}}up{{/if}}" inert></i>
+    </a>
+    {{/if}}
+
+    <ol id="scene-list">
+        {{#each scenes}}
+        <li class="scene nav-item {{css}}" data-scene-id="{{id}}" data-action="viewScene"
+            {{#if tooltip}}data-tooltip aria-label="{{tooltip}}"{{/if}}>
+            <a class="scene-name">
+                {{#if active}}<i class="fas fa-bullseye"></i>{{/if}}
+                {{name}}
+            </a>
+            <ul class="scene-players">
+                {{#each users}}
+                <li class="scene-player" style="background-color: {{color}};">{{letter}}</li>
+                {{/each}}
+            </ul>
+        </li>
+        {{/each}}
+
+        {{#if levels}}
+        <li class="level-break"></li>
+        {{#each levels}}
+        <li class="level nav-item {{css}}" data-scene-id="{{sceneId}}" data-level-id="{{id}}" data-action="viewLevel">
+            <a class="level-name">
+                <i class="fas fa-layer-group"></i>
+                {{name}}
+            </a>
+            <ul class="scene-players">
+                {{#each users}}
+                <li class="scene-player" style="background-color: {{color}};">{{letter}}</li>
+                {{/each}}
+            </ul>
+        </li>
+        {{/each}}
+        {{/if}}
+    </ol>
+</nav>

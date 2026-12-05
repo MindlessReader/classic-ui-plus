@@ -1,0 +1,44 @@
+{
+    "CLASSIC_UI_PLUS": {
+        "Feature": {
+            "sceneNavigation": {
+                "Name": "Classic Scene Navigation",
+                "Hint": "Replace the v14 scene navigation with the v12 bar of scene tabs across the top of the screen."
+            },
+            "measurementTools": {
+                "Name": "Classic Measurement Controls",
+                "Hint": "Add the pre-v14 Measurement Controls (circle, cone, rectangle, ray) to the scene controls."
+            }
+        },
+        "StandaloneActive": "{feature} in Classic UI Plus is off because the {module} module is active. Disable {module} to use Classic UI Plus's version.",
+        "SceneNav": {
+            "NavLabel": "Canvas Scene Navigation",
+            "Configure": "Configure",
+            "Preload": "Preload Scene",
+            "ToggleNav": "Toggle Navigation",
+            "MonksConflict": "Classic UI Plus and Monk's Scene Navigation both replace the scene navigation bar. Disable one of them, or turn off Classic Scene Navigation in the Classic UI Plus settings."
+        },
+        "Measure": {
+            "Group": "Measurement Controls",
+            "Circle": "Circle Template",
+            "Cone": "Cone Template",
+            "Rect": "Rectangle Template",
+            "Ray": "Ray Template",
+            "Clear": "Clear Templates",
+            "TemplateName": "{shape} Template",
+            "Shape": {
+                "Circle": "Circle",
+                "Cone": "Cone",
+                "Rect": "Rectangle",
+                "Ray": "Ray"
+            },
+            "ClearTitle": "Clear Templates",
+            "ClearContent": "Delete all {count} templates on this scene?",
+            "ClearNone": "There are no templates to clear.",
+            "ConeAngle": {
+                "Name": "Cone Angle",
+                "Hint": "The angle in degrees of cones drawn with the Measurement Controls. The v13 core default was 53.13; Pathfinder 2e cones are 90 degrees."
+            }
+        }
+    }
+}

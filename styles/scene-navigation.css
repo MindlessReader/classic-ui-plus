@@ -1,0 +1,144 @@
+/* ----------------------------------------- */
+/*  Classic UI Plus: Classic Scene Navigation */
+/*  The v12 #navigation rules (v12.323 public/css/style.css). v12's colors and fonts are written out, because
+/*  several of the variables they used have different values in v14.
+/* ----------------------------------------- */
+
+/* The bar sits in #ui-left-column-2 and overflows it to the right. Keep it above #ui-middle and #ui-right. */
+#ui-left:has(#navigation) {
+  z-index: calc(var(--z-index-app) + 1);
+}
+
+#navigation {
+  --fa-width: auto; /* Font Awesome 7 gives icons a fixed width; Font Awesome 6 (v12) did not */
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%; /* Replaced by the module's fitted width */
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  pointer-events: none;
+  color: #f0f0e0;
+  font-family: "Signika", "Palatino Linotype", sans-serif;
+  font-size: 14px;
+}
+
+#navigation a {
+  color: inherit;
+  cursor: pointer;
+}
+
+#navigation a:hover {
+  text-shadow: 0 0 8px #ff0000;
+}
+
+#navigation .nav-item {
+  line-height: 32px;
+  padding: 0 8px;
+  margin: 0 8px 8px 0;
+  border: 1px solid #000;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  pointer-events: all;
+}
+
+#navigation #nav-toggle {
+  flex: 0 0 32px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+#navigation #nav-toggle:hover {
+  text-shadow: 0 0 10px #ff6400;
+}
+
+#navigation #scene-list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#navigation #scene-list .scene,
+#navigation #scene-list .level {
+  float: left;
+  background: rgba(39, 39, 39, 0.95);
+}
+
+#navigation #scene-list .scene:last-child,
+#navigation #scene-list .scene:has(+ .level-break),
+#navigation #scene-list .level:last-child {
+  margin-right: 0;
+}
+
+#navigation #scene-list .scene.gm {
+  background: #130027;
+  border: 1px solid #3a00ae;
+}
+
+#navigation #scene-list .scene.view,
+#navigation #scene-list .scene.context,
+#navigation #scene-list .level.view {
+  cursor: default;
+  color: #fff;
+  border: 1px solid #ff0000;
+  background: rgba(52, 52, 52, 0.95);
+  border-bottom: 1px solid #ff6400;
+  box-shadow: 0 0 10px #ff6400;
+}
+
+#navigation #scene-list ul.scene-players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 24px;
+  left: 0;
+}
+
+#navigation #scene-list li.scene-player {
+  float: left;
+  height: 14px;
+  width: 14px;
+  margin: 0 2px 0 0;
+  line-height: 12px;
+  font-size: 10px;
+  text-align: center;
+  color: #000;
+  font-weight: 700;
+  background: #97dff4;
+  border: 1px solid #000;
+  border-radius: 8px;
+}
+
+/* Scene levels (v14): a second row of tabs for the viewed scene */
+#navigation #scene-list .level-break {
+  clear: both;
+  height: 0;
+}
+
+#navigation #scene-list .level .fa-layer-group {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+#navigation.collapsed {
+  pointer-events: none;
+}
+
+#navigation.collapsed #nav-toggle {
+  pointer-events: all;
+}
+
+#navigation.collapsed #scene-list {
+  display: none;
+}
