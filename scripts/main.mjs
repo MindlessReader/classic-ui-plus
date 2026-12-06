@@ -27,8 +27,10 @@ import * as sidebarExpanded from "./features/sidebar-expanded.mjs";
 import * as sidebarTabs from "./features/sidebar-tabs.mjs";
 import * as pause from "./features/pause.mjs";
 import * as lightSoundIcons from "./features/light-sound-icons.mjs";
+import * as classicRuler from "./features/classic-ruler.mjs";
 
-const FEATURES = [sceneNavigation, measurementTools, lightSoundIcons, macroBar, sidebarExpanded, sidebarTabs, pause];
+const FEATURES = [sceneNavigation, measurementTools, classicRuler, lightSoundIcons, macroBar, sidebarExpanded,
+  sidebarTabs, pause];
 
 /** Features that are on and running. */
 const running = [];

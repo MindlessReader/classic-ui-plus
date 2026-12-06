@@ -38,6 +38,17 @@ Brings back the pre-v14 Measurement Controls menu (circle, cone, rectangle, ray)
 - Hold Alt while drawing, or right-click a template's icon, to hide it from other players.
 - The cone angle is a setting: 90 degrees for pf2e by default, 53.13 otherwise.
 
+### Classic Ruler
+
+![The v14 ruler snapped to grid corners next to the classic ruler measuring center to center with the grid spaces highlighted](assets/previews/classic-ruler.png)
+
+Makes the Ruler tool work like the v12 ruler again:
+
+- Its start, waypoints and end snap to the centers of grid spaces. Since v13 it snaps to whichever corner, edge midpoint or center is nearest, so on a square grid most clicks start the ruler on a corner or an edge.
+- The grid spaces it passes through are highlighted in your player color, as they are when you drag a token. Since v13 the Ruler tool draws only its line.
+
+Hold Shift to measure without snapping, as before. It works on square and hex grids; gridless scenes have no snapping or highlight. A ruler hidden with Alt is only highlighted for you. Token drags are not changed, and pf2e's own ruler rules on square grids are kept.
+
 ### Classic Light and Sound Icons
 
 ![v14's lights and sounds next to the same lights and sounds with the classic icons](assets/previews/light-sound-icons.png)
@@ -85,7 +96,7 @@ PF2e Workbench's custom pause image, text and no-spin options still work with it
 
 Each feature except Choose Sidebar Tab Buttons has an on/off setting in **Configure Settings > Classic UI Plus** (GM, for the whole world). Changing one asks you to reload.
 
-The Scene Navigation, Measurement Controls, Light and Sound Icons, Macro Bar and Pause Banner settings show the same before/after screenshot as this page, so you can see what each one changes. Click a screenshot to see it full size.
+The Scene Navigation, Measurement Controls, Ruler, Light and Sound Icons, Macro Bar and Pause Banner settings show the same before/after screenshot as this page, so you can see what each one changes. Click a screenshot to see it full size.
 
 ## Moving from the standalone modules
 

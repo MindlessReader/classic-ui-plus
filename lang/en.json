@@ -9,6 +9,10 @@
                 "Name": "Classic Measurement Controls",
                 "Hint": "Add the pre-v14 Measurement Controls (circle, cone, rectangle, ray) to the scene controls."
             },
+            "classicRuler": {
+                "Name": "Classic Ruler",
+                "Hint": "Make the Ruler tool work like the v12 ruler: it snaps to the centers of grid spaces instead of the nearest corner, edge or center, and highlights the grid spaces it passes through. Hold Shift to measure without snapping. Token drags are not changed."
+            },
             "lightSoundIcons": {
                 "Name": "Classic Light and Sound Icons",
                 "Hint": "Show ambient lights and sounds as the v13 square icon, crossed out while off, which is easy to see, click and drag, instead of v14's small dot. A hidden light or sound always shows a dashed outline of where it would be."
